@@ -42,16 +42,9 @@ data_source = context.data_sources.add_spark(name = gas_price_data_source)
 gas_price_data_asset_name = "gas_price_data_asset"
 data_asset = data_source.add_dataframe_asset(name=gas_price_data_asset_name)
 
-## Add Gas Price DataFrame to GX Batch Definition
+## Set up batch definition
 batch_definition_name = "gas_price_batch_definition"
 batch_definition = data_asset.add_batch_definition_whole_dataframe(batch_definition_name)
-
-## Set up batch definition
-batch_definition = (
-    context.data_sources.get(gas_price_data_source)
-    .get_asset(gas_price_data_asset_name)
-    .get_batch_definition(batch_definition_name)
-)
 
 ## Set up the dataframe as a batch parameter
 batch_parameters = {"dataframe": gas_prices_df}
